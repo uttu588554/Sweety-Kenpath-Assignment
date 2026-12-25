@@ -1,0 +1,16 @@
+{
+  "name": "sweety",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "db:setup": "npm run db:setup -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm run test -w server",
+    "test:integration": "npm run test:integration -w server",
+    "build": "npm run build -w client"
+  },
+  "engines": { "node": ">=20.19" }
+}
