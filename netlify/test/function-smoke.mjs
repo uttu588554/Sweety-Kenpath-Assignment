@@ -21,7 +21,7 @@ const login = await request('/auth/login', 'POST', {
   email: 'demo@sweety.test',
   password: 'SweetyDemo123!'
 });
-assert.equal(login.statusCode, 200);
+assert.equal(login.statusCode, 200, login.statusCode === 200 ? undefined : login.body);
 const { token } = JSON.parse(login.body);
 assert.ok(token);
 const report = await request('/reports', 'GET', undefined, token);

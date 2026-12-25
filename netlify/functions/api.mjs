@@ -19,5 +19,13 @@ export async function handler(event, context) {
       zone: process.env.APP_TIME_ZONE
     }));
   }
-  return handle(event, context);
+  // Express's JSON parser requires body framing even when the platform
+  // has supplied the body as a string without the original HTTP length.
+  const headers = { ...event.headers };
+  if (typeof event.body === 'string' &&
+      !Object.keys(headers).some(key => ['content-length', 'transfer-encoding'].includes(key.toLowerCase()))) {
+    headers['content-length'] = String(Buffer.byteLength(event.body, event.isBase64Encoded ? 'base64' : 'utf8'));
+  }
+  const path = event.path?.replace(/^\/\.netlify\/functions\/api(?=\/|$)/, '/api');
+  return handle({ ...event, headers, ...(path ? { path } : {}) }, context);
 }
