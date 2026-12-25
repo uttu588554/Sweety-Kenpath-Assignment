@@ -139,3 +139,9 @@ Captured from the running application with the seeded demo data during the succe
 [Login screen](docs/demo/01-login.png) · [Add reading form](docs/demo/03-reading-form.png)
 
 The unit tests, PostgreSQL integration tests, production build and browser tests passed in the [first CI run](https://github.com/uttu588554/Sweety-Kenpath-Assignment/actions/runs/51822160466).
+
+## Hosted assessment demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Futtu588554%2FSweety-Kenpath-Assignment)
+
+The included `render.yaml` provisions a free Node web service and private PostgreSQL database in Singapore. Express serves both the built React client and the API, and the start command initializes the database and seeds the sample account. Use fictional account details and sample readings only: this is a public assessment demo, not a production medical application. The demo account is shared. The free database expires after 30 days; the free web service can sleep when idle.

@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { request } from './api';
 import './styles.css';
 
+const publicDemo = import.meta.env.VITE_PUBLIC_DEMO === 'true';
+
 const slots = [
   { id: 'morning', name: 'Morning (fasting)', icon: '☀', note: 'Before breakfast' },
   { id: 'breakfast', name: 'After breakfast', icon: '◷', note: 'Breakfast' },
@@ -43,6 +45,7 @@ function Auth({ onLogin }) {
       <button className="primary full" disabled={busy}>{busy?'Please wait…':register?'Create account':'Log in'}</button>
     </form><p className="switch-auth">{register?'Already have an account?':'New to Sweety?'} <button className="link" onClick={()=>{setRegister(!register);setError('');setSuccess('');}}>{register?'Log in':'Sign up'}</button></p>
     {!register && <div className="demo"><div><strong>Trying the demo?</strong><small>Use the seeded demo account.</small></div><button className="secondary" onClick={()=>setForm({name:'',email:'demo@sweety.test',password:'SweetyDemo123!'})}>Fill credentials</button></div>}
+    {publicDemo && <p className="demo-warning">Public assessment demo. Use sample readings and fictional account details only. The demo account is shared.</p>}
     </div></section></main>;
 }
 function ReadingForm({ current, date, today, token, onClose, onSaved, onUnauthorized }) {
@@ -145,6 +148,7 @@ function Dashboard({session,onLogout}) {
     <main className="content">
       <div className="welcome"><div><p className="eyebrow">GLUCOSE JOURNAL</p><h1>Hello, {session.user.name.split(' ')[0]}.</h1><p>Track your readings and review your numbers in one place.</p></div><button className="primary" onClick={()=>setForm({date,slot:'',value:''})}>＋ Add reading</button></div>
       <section className="date-strip"><div><span className="date-icon">▦</span><div><strong>{displayDate(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</strong><small>Selected date</small></div></div><div className="date-controls"><button className="secondary" onClick={()=>{setDate(session.today);setNotice('');}}>Today</button><input aria-label="Select report date" type="date" min="1900-01-01" max={session.today} value={date} onChange={e=>{if(e.target.value&&e.target.value<=session.today){setDate(e.target.value);setNotice('');}}}/></div></section>
+      {publicDemo && <p className="demo-warning">Public assessment demo — please use sample data only. The demo account is shared.</p>}
       {notice&&<div role="status" className="notice">{notice}<button className="link" onClick={()=>setNotice('')} aria-label="Dismiss message">×</button></div>}
       {error&&<div className="error" role="alert">{error} <button className="link" onClick={()=>setVersion(v=>v+1)}>Retry</button></div>}
       {loading?<div className="loading" role="status">Loading your journal…</div>:data&&<>

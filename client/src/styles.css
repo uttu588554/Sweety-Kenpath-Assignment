@@ -801,3 +801,14 @@ footer {
     flex-wrap:wrap;
   }
 }
+
+.demo-warning {
+  color: #526849;
+  border: 1px solid #d6e4d0;
+  background: #edf4e9;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}

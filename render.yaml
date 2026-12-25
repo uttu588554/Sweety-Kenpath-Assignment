@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: sweety-kenpath-demo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run seed && npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sweety-kenpath-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_TIME_ZONE
+        value: Asia/Kolkata
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: VITE_PUBLIC_DEMO
+        value: "true"
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: sweety-kenpath-db
+    plan: free
+    region: singapore
+    databaseName: sweety
+    postgresMajorVersion: "16"
+    ipAllowList: []

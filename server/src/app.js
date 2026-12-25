@@ -7,7 +7,7 @@ import { HttpError, slots, todayInZone, checkDate, validateReading, dateRanges, 
 const fields = 'id, reading_date::text AS date, slot, value';
 const slotOrder = "CASE slot WHEN 'morning' THEN 1 WHEN 'breakfast' THEN 2 WHEN 'lunch' THEN 3 WHEN 'dinner' THEN 4 END";
 
-export function createApp({ pool, secret, origin = 'http://localhost:5173', zone = 'Asia/Kolkata' }) {
+export function createApp({ pool, secret, origin = 'http://localhost:5173', zone = 'Asia/Kolkata', staticDir }) {
   if (!secret || secret.length < 24) throw new Error('JWT_SECRET must have at least 24 characters.');
   const app = express();
   const today = () => todayInZone(zone);
@@ -165,6 +165,9 @@ export function createApp({ pool, secret, origin = 'http://localhost:5173', zone
     ]);
     res.json({ daily: { ...daily, readings: dayRows.rows }, monthToDate, monthly, trend: trend.rows });
   });
+
+  // In production, serve the Vite build from the same origin as the API.
+  if (staticDir) app.use(express.static(staticDir));
 
   app.use((_req, res) => res.status(404).json({ message: 'Route not found.' }));
   app.use((err, _req, res, _next) => {
