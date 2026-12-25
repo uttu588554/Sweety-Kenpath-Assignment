@@ -37,6 +37,8 @@ jobs:
       - run: npm run build
       - run: npm run db:setup
       - run: npm run seed
+      - name: Smoke test Netlify function
+        run: node netlify/test/function-smoke.mjs
       - name: Smoke test the hosted frontend and API
         run: |
           SERVE_CLIENT=true node server/src/index.js &

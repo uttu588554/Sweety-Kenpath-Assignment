@@ -145,3 +145,7 @@ The unit tests, PostgreSQL integration tests, production build and browser tests
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Futtu588554%2FSweety-Kenpath-Assignment)
 
 The included `render.yaml` provisions a free Node web service and private PostgreSQL database in Singapore. Express serves both the built React client and the API, and the start command initializes the database and seeds the sample account. Use fictional account details and sample readings only: this is a public assessment demo, not a production medical application. The demo account is shared. The free database expires after 30 days; the free web service can sleep when idle.
+
+### Netlify + PostgreSQL (alternative deployment)
+
+Use a free Netlify project connected to this repository and a PostgreSQL database (such as Neon). Import the repository at its root and allow Netlify to read `netlify.toml`. In Netlify's environment variables, set `DATABASE_URL` to the pooled PostgreSQL connection string for builds and functions; set `JWT_SECRET` to a unique random secret of at least 24 characters for functions. Keep both values out of the repository and client-side variables. The build seeds sample data and publishes the React app. The `/api/*` routes are served by the same Express application via a Netlify Function. Use fictional sample readings only: the shared demo is public.

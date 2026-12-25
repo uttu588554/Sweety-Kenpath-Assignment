@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_PUBLIC_DEMO = "true"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["bcrypt", "express", "pg"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

@@ -14,12 +14,16 @@
     "test": "npm run test -w server",
     "test:integration": "npm run test:integration -w server",
     "build": "npm run build -w client",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:netlify": "npm run seed && npm run build"
   },
   "engines": {
     "node": ">=20.19"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1"
+  },
+  "dependencies": {
+    "serverless-http": "^3.2.0"
   }
 }
