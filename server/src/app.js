@@ -7,14 +7,14 @@ import { HttpError, slots, todayInZone, checkDate, validateReading, dateRanges, 
 const fields = 'id, reading_date::text AS date, slot, value';
 const slotOrder = "CASE slot WHEN 'morning' THEN 1 WHEN 'breakfast' THEN 2 WHEN 'lunch' THEN 3 WHEN 'dinner' THEN 4 END";
 
-export function createApp({ pool, secret, origin = 'http://localhost:5173', zone = 'Asia/Kolkata', staticDir }) {
+export function createApp({ pool, secret, origin = 'http://localhost:5173', zone = 'Asia/Kolkata', staticDir, jsonMiddleware = express.json({ limit: '20kb' }) }) {
   if (!secret || secret.length < 24) throw new Error('JWT_SECRET must have at least 24 characters.');
   const app = express();
   const today = () => todayInZone(zone);
   today(); // fail early for an invalid time zone
   app.disable('x-powered-by');
   app.use(cors({ origin }));
-  app.use(express.json({ limit: '20kb' }));
+  app.use(jsonMiddleware);
   const api = express.Router();
   app.use('/api', api);
 
