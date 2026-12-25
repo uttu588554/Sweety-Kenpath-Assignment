@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+
+test('register, log in, add, reject duplicate, edit and delete a reading', async ({ page }) => {
+  const email = 'browser-' + Date.now() + '@example.test';
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Sign up' }).click();
+  await page.getByLabel('Your name').fill('Browser Test');
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill('BrowserTest123!');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page.getByRole('status')).toHaveText('Account created. Please log in.');
+  await page.getByLabel('Password').fill('BrowserTest123!');
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await expect(page.getByText('0 / 4 recorded')).toBeVisible();
+  const morning = page.locator('article.slot-card').filter({ hasText: 'Morning (fasting)' });
+  await morning.getByRole('button', { name: 'Add reading' }).click();
+  await page.getByLabel('Glucose value (mg/dl)').fill('39');
+  await page.getByRole('button', { name: 'Save reading' }).click();
+  await expect(page.getByRole('alert')).toContainText('between 40 and 600');
+  await page.getByLabel('Glucose value (mg/dl)').fill('100');
+  await page.getByRole('button', { name: 'Save reading' }).click();
+  await expect(page.getByText('1 / 4 recorded')).toBeVisible();
+  await page.getByRole('button', { name: '＋ Add reading', exact: true }).first().click();
+  await page.getByLabel('Time slot').selectOption('morning');
+  await page.getByLabel('Glucose value (mg/dl)').fill('105');
+  await page.getByRole('button', { name: 'Save reading' }).click();
+  await expect(page.getByRole('alert')).toContainText('already have');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await morning.getByRole('button', { name: 'Edit' }).click();
+  await page.getByLabel('Glucose value (mg/dl)').fill('110');
+  await page.getByRole('button', { name: 'Save reading' }).click();
+  await expect(morning).toContainText('110');
+  await morning.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('button', { name: 'Delete reading' }).click();
+  await expect(page.getByText('0 / 4 recorded')).toBeVisible();
+  await page.getByRole('button', { name: 'Log out' }).click();
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+});
+
+test('capture screenshots from the seeded demo account', async ({ page }) => {
+  await page.goto('/');
+  await page.screenshot({ path: 'docs/screenshots/01-login.png', fullPage: true });
+  await page.getByRole('button', { name: 'Fill credentials' }).click();
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Daily readings' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Month-to-date trend' })).toBeVisible();
+  await page.screenshot({ path: 'docs/screenshots/02-dashboard.png', fullPage: true });
+  await page.getByRole('button', { name: '＋ Add reading', exact: true }).first().click();
+  await page.getByLabel('Time slot').selectOption('dinner');
+  await page.getByLabel('Glucose value (mg/dl)').fill('140');
+  await page.screenshot({ path: 'docs/screenshots/03-reading-form.png', fullPage: true });
+  await page.getByRole('button', { name: 'Cancel' }).click();
+});

@@ -2,7 +2,10 @@
   "name": "sweety",
   "private": true,
   "version": "1.0.0",
-  "workspaces": ["server", "client"],
+  "workspaces": [
+    "server",
+    "client"
+  ],
   "scripts": {
     "dev:server": "npm run dev -w server",
     "dev:client": "npm run dev -w client",
@@ -10,7 +13,13 @@
     "seed": "npm run seed -w server",
     "test": "npm run test -w server",
     "test:integration": "npm run test:integration -w server",
-    "build": "npm run build -w client"
+    "build": "npm run build -w client",
+    "test:e2e": "playwright test"
   },
-  "engines": { "node": ">=20.19" }
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1"
+  }
 }

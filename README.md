@@ -118,3 +118,14 @@ Capture screenshots of the dashboard and the reading editor or record this walkt
 - The demo chart uses daily averages; gaps between dates are represented by proportional horizontal spacing. It does not diagnose or interpret blood glucose.
 - This is a local assessment project. I chose a simple short-lived JWT in session storage. Before production, I would use HTTPS and secure HttpOnly cookies, add login rate limiting, focus trapping for dialogs, more UI tests, password reset, audit logging, and account-level time zone settings. I would also add a proper migration tool as the schema grows.
 - Optional features included: pagination, month-to-date line chart, and Docker Compose for PostgreSQL. Redis, background jobs and doctor accounts are not included.
+
+## Browser tests and screenshots
+
+After database setup and seeding, install Playwright's Chromium browser and run:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+The browser test starts the API and Vite server (or reuses running local instances). It exercises registration, login, validation, editing and deletion using a new test account, and captures three actual screenshots using the seeded demo account in `docs/screenshots/`. GitHub Actions runs the unit, PostgreSQL integration, build and browser checks and uploads those screenshots as the `sweety-demo-screenshots` artifact. Download that artifact from the completed Actions run. Alternatively, follow the manual walkthrough above.
