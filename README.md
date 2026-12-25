@@ -129,3 +129,13 @@ npm run test:e2e
 ```
 
 The browser test starts the API and Vite server (or reuses running local instances). It exercises registration, login, validation, editing and deletion using a new test account, and captures three actual screenshots using the seeded demo account in `docs/screenshots/`. GitHub Actions runs the unit, PostgreSQL integration, build and browser checks and uploads those screenshots as the `sweety-demo-screenshots` artifact. Download that artifact from the completed Actions run. Alternatively, follow the manual walkthrough above.
+
+## Demo screenshots
+
+Captured from the running application with the seeded demo data during the successful browser test.
+
+![Sweety dashboard and reports](docs/demo/02-dashboard.png)
+
+[Login screen](docs/demo/01-login.png) · [Add reading form](docs/demo/03-reading-form.png)
+
+The unit tests, PostgreSQL integration tests, production build and browser tests passed in the [first CI run](https://github.com/uttu588554/Sweety-Kenpath-Assignment/actions/runs/51822160466).
