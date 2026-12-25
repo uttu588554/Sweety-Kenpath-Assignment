@@ -32,7 +32,7 @@ export function checkDate(date, today) {
 export function validateReading(body, today) {
   const { date, slot, value } = body ?? {};
   checkDate(date, today);
-  if (!Object.hasOwn(slots, slot)) throw new HttpError(400, 'Please select a time slot.');
+  if (typeof slot !== 'string' || !Object.hasOwn(slots, slot)) throw new HttpError(400, 'Please select a time slot.');
   if (value == null || (typeof value === 'string' && value.trim() === '')) {
     throw new HttpError(400, 'Please enter a glucose value.');
   }
